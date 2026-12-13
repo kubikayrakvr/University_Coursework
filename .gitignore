@@ -1,0 +1,7 @@
+*.exe
+*.o
+*.class
+*.vcd
+*.zip
+__pycache__/
+.venv/

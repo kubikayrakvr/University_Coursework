@@ -1,0 +1,61 @@
+================================================================================
+ <student-no>  -  Cift Pozisyonlu Bit Sayma  -  CEVRIM (CLOCK CYCLE) RAPORU  [OPTIMIZE]
+================================================================================
+
+ Mikro-mimari : Odev2Soru1 tek-cevrim RISC-V  (1 komut = 1 cevrim)
+ Saat periyodu: 10 ns | Reset: 1 cevrim | Simulator: Icarus Verilog
+
+ Algoritma: rem = V & 0x55555555 (cift bitler) + Brian Kernighan bit sayma.
+ Dongu, bit KONUMU kadar degil SET BIT (=COUNT) kadar doner:
+   eleman cevrimi = 10 + 5*COUNT[i].   0x55555555 maskesi program basinda
+   BIR KEZ kurulur (~100 cevrimlik tek seferlik hazirlik, 1. elemana dahildir).
+ 'COUNT yazma cevrimi'nin VCD karsiligi: t = 10*cevrim + 5 ns.
+
+--------------------------------------------------------------------------------
+ Sira |   ARRAY    | COUNT | Eleman cevrim | Kumulatif | COUNT yazma ani (VCD)
+--------------------------------------------------------------------------------
+   1  | 0x00000000 |   0   |     110 *    |    110    | 1105 ns
+   2  | 0x00000001 |   1   |      15      |    125    | 1255 ns
+   3  | 0x00000200 |   0   |      10      |    135    | 1355 ns
+   4  | 0x00400000 |   1   |      15      |    150    | 1505 ns
+   5  | 0x80000000 |   0   |      10      |    160    | 1605 ns
+   6  | 0x51C06460 |   7   |      45      |    205    | 2055 ns
+   7  | 0xDEC287D9 |   9   |      55      |    260    | 2605 ns
+   8  | 0x6C896594 |   8   |      50      |    310    | 3105 ns
+   9  | 0x99999999 |   8   |      50      |    360    | 3605 ns
+  10  | 0xFFFFFFFF |  16   |      90      |    450    | 4505 ns
+  11  | 0x7FFFFFFF |  16   |      90      |    540    | 5405 ns
+  12  | 0xFFFFFFFE |  15   |      85      |    625    | 6255 ns
+  13  | 0xC7B52169 |   9   |      55      |    680    | 6805 ns
+  14  | 0x8CEFF731 |  10   |      60      |    740    | 7405 ns
+  15  | 0xA550921E |   7   |      45      |    785    | 7855 ns
+  16  | 0x0DB01F33 |   8   |      50      |    835    | 8355 ns
+  17  | 0x24BB7B48 |   7   |      45      |    880    | 8805 ns
+  18  | 0x98513914 |   8   |      50      |    930    | 9305 ns
+  19  | 0xCD76ED30 |  10   |      60      |    990    | 9905 ns
+  20  | 0xC0000003 |   2   |      20      |   1010    | 10105 ns
+--------------------------------------------------------------------------------
+ * 1. eleman, tek seferlik 0x55555555 maske kurulumunu (~100 cevrim) icerir.
+
+ DIZININ TAMAMI ICIN TOPLAM CEVRIM SAYISI = 1016
+   (onceki sade surum 4667 cevrim idi; optimize surum ~%78 daha hizli.)
+
+================================================================================
+ VIDEODA ISTENEN 3 DEGER ICIN CEVRIM SURELERI
+================================================================================
+  0xFFFFFFFF   -> COUNT=16 | eleman cevrim suresi =  90 cevrim | COUNT yazma ani = cevrim 450 = 4505 ns
+  0x80000000   -> COUNT= 0 | eleman cevrim suresi =  10 cevrim | COUNT yazma ani = cevrim 160 = 1605 ns
+  0xC7B52169   -> COUNT= 9 | eleman cevrim suresi =  55 cevrim | COUNT yazma ani = cevrim 680 = 6805 ns
+
+  Notlar:
+   - 0xFFFFFFFF : 16 set cift-bit -> EN UZUN (90 cevrim). CNT9: t=4505 ns'de 0->16.
+   - 0xC7B52169 :  9 set cift-bit (55 cevrim). CNT12: t=6805 ns'de 0->9.
+   - 0x80000000 : bit 31 TEK konumda -> maskede elenir, COUNT=0; Kernighan dongusu
+                  hic donmez (10 cevrim). CNT4 0'da kalir; sw cevrim 160'ta
+                  (t=1605 ns) MemWrite=1, adres=0x90, WriteData=0 olarak gorulur.
+
+================================================================================
+ VIDEO LINKI
+================================================================================
+  https://...   <-- 5 dk'yi gecmeyen video linkinizi buraya yapistirin
+

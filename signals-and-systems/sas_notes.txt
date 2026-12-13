@@ -1,0 +1,50 @@
+Homework notes
+Question 1
+x is the values of the signal, xn is the time they are at
+Convolution doesnt have to include a system, it actually means the calculation of z[n] = x[n] + [y]
+You have to do the needed calculations for this.
+
+Question 2
+You have to do convolution using myConv and the built-in convolution function.
+The test cases have to include:
+-Positive values only
+-Negative and 0 values only
+Visualize the results in the same graph.
+Analyze the results.
+
+Question 3
+Record your voice.
+The voices have to be in mono format.
+You have to decide the sampling frequency.
+
+Question 4
+You are given a system.
+
+Question 4.1
+1. Analytically calculate h[n] (just do the calculations).
+2. Write the open form. (without h[n-1] and such so it is just like h[n] = u[n] or smth)
+3. Tell why it is a LTI or not and explain why.
+
+Question 4.2
+1. Calculate the output solving the system equation directly.
+// The reason the output is longer than the input is because we use a signal copy to calculate it but since the copied signal doesnt start at index 1 it keeps going after the original signal
+2. Graph the time and system output
+
+Question 4.3
+1. Using the calculated h[n] do y[n] = x[n] * h[n]
+2. Use myConv.
+
+Question 4.4
+Same thing but with the built in function.
+
+Question 4.5
+Play the following audio
+1. Input audios
+2. myConv outputs
+3. Built-in function outputs
+
+Question 5
+Do the same thing but for M values [3,4,5] and answer the following questions:
+- What changes as M increases?
+- How does echo change?
+Comment about the effects of different A values.
